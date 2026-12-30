@@ -1,0 +1,136 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --zuppo-green: #1d4a36;
+  --zuppo-deep-green: #153728;
+  --zuppo-forest: #255d44;
+  --zuppo-lime: #b3f426;
+  --zuppo-cream: #faf4df;
+  --zuppo-warm-cream: #f5eed6;
+  --zuppo-vermillion: #e4572c;
+  --zuppo-stroke: #1d4a3622;
+  --alert-red: #972828;
+}
+
+html,
+body {
+  background-color: var(--zuppo-cream);
+  color: var(--zuppo-green);
+  font-family: var(--font-body), var(--font-bengali), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+p {
+  font-family: var(--font-body), var(--font-bengali), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), var(--font-bengali), sans-serif;
+  letter-spacing: -0.015em;
+}
+
+/* Strictly flat, solid controls — zero gradients */
+.btn-primary {
+  background-color: #1d4a36;
+  color: #faf4df;
+  border: 1px solid #1d4a36;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.btn-primary:hover {
+  background-color: #255d44;
+  border-color: #255d44;
+}
+
+.btn-accent {
+  background-color: #b3f426;
+  color: #1d4a36;
+  border: 1px solid #1d4a36;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.btn-accent:hover {
+  background-color: #255d44;
+  color: #faf4df;
+}
+
+.btn-secondary {
+  background-color: #faf4df;
+  color: #1d4a36;
+  border: 1px solid #1d4a36;
+  transition: background-color 140ms ease;
+}
+.btn-secondary:hover {
+  background-color: #f5eed6;
+}
+
+.btn-danger {
+  background-color: #972828;
+  color: #ffffff;
+  border: 1px solid #972828;
+  transition: opacity 140ms ease;
+}
+.btn-danger:hover {
+  opacity: 0.88;
+}
+
+.panel-flat {
+  background-color: #ffffff;
+  border: 1px solid #b9b196;
+}
+
+.panel-cream {
+  background-color: #f5eed6;
+  border: 1px solid #b9b196;
+}
+
+.input-flat {
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid #255d44;
+  color: #1d4a36;
+  padding: 0.65rem 0.8rem;
+  font-size: 0.94rem;
+  outline: none;
+}
+.input-flat:focus {
+  border-color: #1d4a36;
+  box-shadow: 0 0 0 1px #1d4a36;
+}
+
+/* Crisp, high-contrast tables — NEVER blend headings with background */
+.table-zuppo {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.table-zuppo thead {
+  background-color: #1d4a36;
+  color: #faf4df;
+}
+.table-zuppo thead th {
+  padding: 0.9rem 1.1rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #faf4df;
+  border-bottom: 2px solid #255d44;
+}
+.table-zuppo tbody tr {
+  border-bottom: 1px solid #ddd6be;
+  background-color: #ffffff;
+}
+.table-zuppo tbody tr:nth-child(even) {
+  background-color: #fcf9ef;
+}
+.table-zuppo tbody tr:hover {
+  background-color: #f5eed6;
+}
+.table-zuppo tbody td {
+  padding: 0.95rem 1.1rem;
+  color: #1d4a36;
+  vertical-align: top;
+}
