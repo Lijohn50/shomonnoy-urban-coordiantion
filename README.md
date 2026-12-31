@@ -8,7 +8,7 @@ A multi-tenant spatial-temporal conflict & coordination kernel connecting city c
 
 ## Live Link
 
-**Live web app:**https://shomonnoy-urban-coordiantion.vercel.app/
+**Live web app:** https://shomonnoy-urban-coordiantion.vercel.app/
 
 ## Architecture
 
