@@ -121,38 +121,6 @@ public class AuditChainService {
         return new Dtos.AuditVerifyResponse(true, events.size(), null, "All events verified intact");
     }
 
-    /** In-memory dry-run tamper simulation. Never mutates persisted audit_events. */
-    public Dtos.AuditVerifyResponse simulateTamper(String targetEventId) {
-        List<AuditEvent> events = auditRepo.findAllByOrderBySeqNumAsc();
-        if (events.isEmpty()) {
-            return new Dtos.AuditVerifyResponse(true, 0, null, "No events to simulate");
-        }
-        AuditEvent target = events.stream()
-                .filter(e -> e.getEventId().equals(targetEventId))
-                .findFirst()
-                .orElse(events.get(0));
-
-        AuditEvent copy = new AuditEvent();
-        copy.setEventId(target.getEventId());
-        copy.setSeqNum(target.getSeqNum());
-        copy.setTenantId(target.getTenantId());
-        copy.setActorUserId(target.getActorUserId());
-        copy.setEntityId(target.getEntityId());
-        copy.setAction(target.getAction());
-        copy.setPayloadSummary(target.getPayloadSummary() + " [SIMULATED_TAMPER]");
-        copy.setPrevHash(target.getPrevHash());
-        copy.setCreatedAtUtc(target.getCreatedAtUtc());
-        copy.setEventHash(target.getEventHash());
-
-        String recomputed = computeHash(copy);
-        if (!recomputed.equals(copy.getEventHash())) {
-            return new Dtos.AuditVerifyResponse(false, events.size(), copy.getEventId(),
-                    "IN-MEMORY SIMULATION: SHA-256 mismatch detected at " + copy.getEventId()
-                            + " (stored hash does not match altered payload). Real DB remains untouched.");
-        }
-        return new Dtos.AuditVerifyResponse(true, events.size(), null, "No mismatch detected");
-    }
-
     public String computeHash(AuditEvent ev) {
         String canonical = String.join("|",
                 ev.getEventId(),

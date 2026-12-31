@@ -5,6 +5,7 @@ import com.somonnoy.model.Zone;
 import com.somonnoy.repository.Repositories;
 import org.springframework.stereotype.Service;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -21,21 +22,23 @@ public class PublicMapService {
 
     public Map<String, Object> getPublicSnapshot() {
         List<Zone> zones = zoneRepo.findAllByOrderByWardCodeAscZoneIdAsc();
-        var publicInterventions = intRepo.findAll().stream()
+        List<Map<String, Object>> publicInterventions = intRepo.findAll().stream()
                 .filter(i -> i.getStatus() != Enums.InterventionStatus.DRAFT)
-                .map(i -> Map.of(
-                        "id", i.getId(),
-                        "zoneId", i.getZoneId(),
-                        "module", i.getModule(),
-                        "title", i.getTitle(),
-                        "startDate", i.getStartDate(),
-                        "endDate", i.getEndDate(),
-                        "priority", i.getPriority(),
-                        "status", i.getStatus(),
-                        "jointGroupId", i.getJointGroupId() == null ? "" : i.getJointGroupId(),
-                        "targetQty", i.getTargetQty() == null ? 0 : i.getTargetQty(),
-                        "claimedQty", i.getClaimedQty() == null ? 0 : i.getClaimedQty()
-                )).toList();
+                .map(i -> {
+                    Map<String, Object> m = new LinkedHashMap<>();
+                    m.put("id", i.getId());
+                    m.put("zoneId", i.getZoneId());
+                    m.put("module", i.getModule());
+                    m.put("title", i.getTitle());
+                    m.put("startDate", i.getStartDate());
+                    m.put("endDate", i.getEndDate());
+                    m.put("priority", i.getPriority());
+                    m.put("status", i.getStatus());
+                    m.put("jointGroupId", i.getJointGroupId() == null ? "" : i.getJointGroupId());
+                    m.put("targetQty", i.getTargetQty() == null ? 0 : i.getTargetQty());
+                    m.put("claimedQty", i.getClaimedQty() == null ? 0 : i.getClaimedQty());
+                    return m;
+                }).toList();
 
         return Map.of(
                 "dataDisclosure", "SYNTHETIC_DEMO_DATA",
