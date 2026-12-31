@@ -10,6 +10,8 @@ A multi-tenant spatial-temporal conflict & coordination kernel connecting city c
 
 **Live web app:** https://shomonnoy-urban-coordiantion.vercel.app/
 
+---
+
 ## Architecture
 
 - **Frontend (`frontend/`):** Next.js (App Router), React, TypeScript, Tailwind CSS, Leaflet + OpenStreetMap (zero paid API keys). Solid flat color palette inspired by Zuppo (`#03200c`, `#faf4df`, `#f5eed6`, `#204c39`, `#1cb262`) with `#972828` for critical conflicts/alerts. Zero gradients.
